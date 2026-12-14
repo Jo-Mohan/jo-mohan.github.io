@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Perlin Noise - 3D Visualization</title>
   <link rel="stylesheet" href="/assets/styles.css" />
-  <meta name="theme-color" content="#C15F3C" />
+  <meta name="theme-color" content="#102A43" />
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="apple-touch-icon" href="/assets/favicon.png">
   <style>
@@ -57,19 +57,7 @@
   </script>
 </head>
 <body>
-<header>
-    <nav class="navbar" aria-label="Main navigation">
-      <div class="logo">Jo&nbsp;Mohan</div>
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-      <ul class="nav-links">
-  <li><a href="/">Home</a></li>
-  <li><a href="/visualizations/">Visualizations</a></li>
-  <li><a href="/blog/">Blog</a></li>
-  <li><a href="/work/">Work</a></li>
-  <li><a href="/graph/">Knowledge Graph</a></li>
-      </ul>
-    </nav>
-  </header>
+<header class="site-header"></header>
 
   <main role="main" aria-label="Perlin noise 3D visualization">
     <div id="canvas-root">
@@ -96,22 +84,7 @@
   <p style="margin-top:8px;"><a class="back-chip" href="/blog/procedural-generation.html">← Back to Post</a></p>
   </div>
 
-  <footer>
-    <nav class="social" aria-label="Social links" style="display:flex;justify-content:center;gap:18px;padding:16px 0;">
-      <a href="https://www.linkedin.com/in/jotishwar-mohan" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" alt="LinkedIn" width="24" height="24" style="filter:invert(0);">
-      </a>
-      <a href="https://github.com/Jo-Mohan" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" alt="GitHub" width="24" height="24" style="filter:invert(0);">
-      </a>
-      <a href="mailto:jomohan1155@gmail.com" aria-label="Email">
-        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/gmail.svg" alt="Email" width="24" height="24" style="filter:invert(0);">
-      </a>
-  <a href="/assets/resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Resume">
-        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/adobeacrobatreader.svg" alt="Resume" width="24" height="24" style="filter:invert(0);">
-      </a>
-    </nav>
-  </footer>
+  <footer class="site-footer"></footer>
 
  <script type="module">
   import * as THREE from 'three';

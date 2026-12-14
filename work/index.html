@@ -9,107 +9,115 @@
   <link rel="apple-touch-icon" href="/assets/favicon.png" />
 </head>
 <body>
-  <header>
-    <nav class="navbar" aria-label="Main navigation">
-      <div class="logo">Jo&nbsp;Mohan</div>
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-      <ul class="nav-links">
-  <li><a href="/">Home</a></li>
-  <li><a href="/visualizations/">Visualizations</a></li>
-  <li><a href="/blog/">Blog</a></li>
-  <li><a href="/work/">Work</a></li>
-  <li><a href="/graph/">Knowledge Graph</a></li>
-      </ul>
-      </ul>
-    </nav>
-  </header>
+  <header class="site-header"></header>
   <main class="container fade-in">
-    <h1>Experience &amp; Projects</h1>
-    <p>
-      A highlight of my professional experience and other academic endeavours. Each entry includes a short summary and a
-      link to the necessary supplemental works.
-    </p>
-    <section aria-labelledby="research-heading">
-      <h2 id="research-heading">Professional Experience</h2>
-      <article class="card interactive" aria-labelledby="paper1-title">
-        <h3 id="paper1-title">Geneva Trading - Quantitative Trading Intern</h3>
-        <p class="meta">June 2026 - August 2026</p>
-        <p>
-          More to come :)
-        </p>
-      </article>
+    <h1>Work</h1>
+    <p>Where I've worked, what I've built, and a few things I made to understand an idea better.</p>
 
-    <article class="card interactive" aria-labelledby="paper1-title">
-        <h3 id="paper1-title">Stripe - Software Engineer Intern</h3>
-        <p class="meta">January 2025 - May 2025</p>
-        <p>
-          In team matching process - more to come very soon!
-        </p>
-      </article>
+    <!-- One column per month, Aug 2023 (line 1) to Dec 2027 (line 54).
+         Labels alternate above/below the line; each label ends where the next one on its side starts. -->
+    <nav class="timeline" aria-label="Career timeline">
+      <span class="tl-line"></span>
+      <span class="tl-college" style="grid-column:1/41" title="UIUC, August 2023 to December 2026"></span>
+      <span class="tl-bar" style="grid-column:10/19"></span>
+      <span class="tl-bar" style="grid-column:22/26;--d:.1s"></span>
+      <span class="tl-bar" style="grid-column:30/35;--d:.2s"></span>
+      <span class="tl-bar" style="grid-column:34/38;--d:.3s"></span>
+      <span class="tl-dot" style="grid-column:41/42" title="Graduated from UIUC, December 2026"></span>
+      <span class="tl-bar next" style="grid-column:42/54;--d:.4s"></span>
+      <span class="tl-label" style="grid-column:1/10">UIUC</span>
+      <a class="tl-label" href="#intel" style="grid-column:10/30">Intel</a>
+      <a class="tl-label" href="#stripe" style="grid-column:30/41">Stripe</a>
+      <span class="tl-label" style="grid-column:41/54">Graduated</span>
+      <a class="tl-label down" href="#capitalone" style="grid-column:22/34">Capital One</a>
+      <a class="tl-label down" href="#geneva" style="grid-column:34/42">Geneva</a>
+      <a class="tl-label down" href="#stripe" style="grid-column:42/54">Stripe, full-time</a>
+      <span class="tl-year" style="grid-column:1/6">2023</span>
+      <span class="tl-year" style="grid-column:6/18">2024</span>
+      <span class="tl-year" style="grid-column:18/30">2025</span>
+      <span class="tl-year" style="grid-column:30/42">2026</span>
+      <span class="tl-year" style="grid-column:42/54">2027</span>
+    </nav>
 
-
-
-      <article class="card interactive" aria-labelledby="paper2-title">
-        <h3 id="paper2-title">Capital One - Software Engineering Intern</h3>
-        <p class="meta">May 2025 - August 2025</p>
-        <p>
-          My work for the <i>Card Tech: Machine Learning</i> team involved writing Python and Bash scripts to automate the cleanup of data pipelines and PVCs. During the company hackathon, I worked with team of interns to develop <i>Clarity</i>: a chrome extension that linked with Github to summarize large codebases using the <i>GPT-4 API</i>. This project won first place in the hackathon and is currently being evaluated for further development.
-        </p>
-
-      </article>
-      </article>
-      <article class="card interactive" aria-labelledby="paper2-title">
-        <h3 id="paper2-title">Intel Corporation - Security Software Engineering Intern</h3>
-        <p class="meta">May 2024 - January 2025</p>
-        <p>
-           Over the summer, I worked within Linux lab servers to conducte tail end analysis of network traffic for malware detection. I was extended an offer to work remotely during the school year, where I worked on the information security team to set up Virtual Machines to handle the migration from Palo Alto to Cisco VPNs.
-        </p>
-
-      </article>
+    <section aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Experience</h2>
+      <div class="card jobs">
+        <article class="job" id="geneva">
+          <h3>Geneva Trading <span>Quantitative Research Intern</span></h3>
+          <p class="meta">Commodities &amp; Prediction Markets, Chicago <time>May – Aug 2026</time></p>
+          <p>
+            I researched the microstructure of Kalshi's 15-minute BTC markets, pricing contracts off Deribit spot to find mispricings, and developed a strategy quoting 100-lot bids that generated $10K/month in backtested PnL. To support the research, I built a tick-level pipeline storing top-of-book Kalshi data for 50+ series in Parquet with 6 months of history, and integrated <i>KDB+/q</i> for in-process analytics, cutting feature computation time by 60% versus pandas across 10M+ daily ticks.
+          </p>
+        </article>
+        <article class="job" id="stripe">
+          <h3>Stripe <span>Software Engineering Intern</span></h3>
+          <p class="meta">Core Tech Data, San Francisco <time>Jan – May 2026</time></p>
+          <p>
+            I worked on the streaming infrastructure behind Stripe's Risk and Payment data, building Scala and Java <i>Flink</i> jobs in a Kafka-based system processing 400M daily events. I decoupled the Risk and Payment pipelines, which serve 20+ internal teams, reducing p99 latency by 18%, and refactored stateful operators to isolate failures, shrinking the blast radius of cross-path incidents by 30%. I'll be returning to Stripe full-time as a Software Engineer in January 2027.
+          </p>
+        </article>
+        <article class="job" id="capitalone">
+          <h3>Capital One <span>Software Engineering Intern</span></h3>
+          <p class="meta">Card Tech ML, McLean <time>May – Aug 2025</time></p>
+          <p>
+            I sped up ML retraining cycles by 20% through automated data validation pipelines and Kubeflow integration. I saved an estimated $50k annually by implementing Kubernetes exit handlers to automate persistent volume and PVC cleanup, and cut debugging time by 40% across 150 weekly Dask cluster runs with pod-level tagging. During the company hackathon, I worked with a team of interns to build <i>Clarity</i>, a Chrome extension that linked with GitHub to summarize large codebases using the GPT-4 API. It won first place.
+          </p>
+        </article>
+        <article class="job" id="intel">
+          <h3>Intel <span>Security Software Engineering Intern</span></h3>
+          <p class="meta">Remote Access, Folsom <time>May 2024 – Jan 2025</time></p>
+          <p>
+            Over the summer, I worked in Linux lab servers testing network traffic analysis tools, validating 1M+ packets and 50K sessions per server. I was extended an offer to keep working remotely during the school year, where I automated SSL certificate rotation across 3,000 Palo Alto firewalls with <i>Ansible</i>, cutting renewal time in half.
+          </p>
+        </article>
+      </div>
     </section>
+
     <section aria-labelledby="projects-heading">
-      <h2 id="projects-heading">Research</h2>
-      <article class="card interactive" aria-labelledby="project1-title">
-        <h3 id="project1-title">Stealth Research</h3>
-        <p>
-          To be announced soon
-        </p>
-      </article>
-      <article class="card interactive" aria-labelledby="project2-title">
-        <h3 id="project2-title">Vulnerabilities in AI Generated Code</h3>
-        <p class="meta">September 2023 - April 2024</p>
-        <p>
-          I worked alongside Professor Angrave to research potential security vulnerabilities in code generated by AI models such as ChatGPT. We found that these models often produce code with common security flaws, such as SQL injection and cross-site scripting vulnerabilities.
-        </p>
-      </article>
+      <h2 id="projects-heading">Projects</h2>
+      <div class="tiles">
+        <a class="tile" href="/work/perlin.html">
+          <canvas class="tile-visual" id="perlin-preview" width="480" height="270" aria-hidden="true"></canvas>
+          <h3>Perlin noise sandbox</h3>
+          <p>A 3D terrain built from Perlin noise. Change frequency and amplitude and watch the surface respond.</p>
+        </a>
+        <div class="tile">
+          <div class="tile-visual rank" role="img" aria-label="60th of 3,000 teams: the top 2 percent">
+            <span class="hit"></span><span class="hit"></span>
+          </div>
+          <h3>IMC Prosperity 2025</h3>
+          <p>Placed 60th of 3,000 teams in IMC's algorithmic trading competition, with stat-arb, Black-Scholes, and mean-reversion strategies across 5 instruments. I built a discrete-event order book simulator to test them and parsed 150k+ tick-level rows into 30 diagnostic plots for PnL attribution.</p>
+        </div>
+      </div>
     </section>
   </main>
-<footer>
-  <nav class="social" aria-label="Social links" style="display:flex;justify-content:center;gap:18px;padding:16px 0;">
-    
-    <a href="https://www.linkedin.com/in/jotishwar-mohan" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" 
-           alt="LinkedIn" width="24" height="24" style="filter:invert(0);">
-    </a>
-
-    <a href="https://github.com/Jo-Mohan" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" 
-           alt="GitHub" width="24" height="24" style="filter:invert(0);">
-    </a>
-
-    <a href="mailto:jomohan1155@gmail.com" aria-label="Email">
-      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/gmail.svg" 
-           alt="Email" width="24" height="24" style="filter:invert(0);">
-    </a>
-
-  <a href="/assets/resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Resume">
-      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/adobeacrobatreader.svg" 
-           alt="Resume" width="24" height="24" style="filter:invert(0);">
-    </a>
-
-  </nav>
-</footer>
+  <footer class="site-footer"></footer>
 
   <script src="/assets/scripts.js"></script>
+  <script>
+    // Prosperity: 100 cells, one per percentile; the first two are filled.
+    const rank = document.querySelector('.rank');
+    rank.insertAdjacentHTML('beforeend', '<span></span>'.repeat(98));
+
+    // Perlin preview: 2D gradient noise drawn as banded contours in the site's blues.
+    const cv = document.getElementById('perlin-preview'), ctx = cv.getContext('2d');
+    const P = Array.from({ length: 256 }, (_, i) => i).sort(() => Math.random() - 0.5);
+    const g = (i, j) => { const a = P[(P[i & 255] + j) & 255] / 256 * Math.PI * 2; return [Math.cos(a), Math.sin(a)]; };
+    const fade = (t) => t * t * t * (t * (t * 6 - 15) + 10);
+    const noise = (x, y) => {
+      const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j;
+      const d = (a, b) => { const [gx, gy] = g(i + a, j + b); return gx * (fx - a) + gy * (fy - b); };
+      const u = fade(fx), v = fade(fy), l = (a, b, t) => a + (b - a) * t;
+      return l(l(d(0, 0), d(1, 0), u), l(d(0, 1), d(1, 1), u), v);
+    };
+    const img = ctx.createImageData(cv.width, cv.height);
+    for (let y = 0; y < cv.height; y++) for (let x = 0; x < cv.width; x++) {
+      const n = noise(x / 90, y / 90) + 0.5 * noise(x / 45, y / 45);
+      const band = Math.floor((n + 1) * 6) / 12;
+      const k = (y * cv.width + x) * 4;
+      img.data.set([16 + band * 200, 42 + band * 190, 67 + band * 180, 255], k);
+    }
+    ctx.putImageData(img, 0, 0);
+  </script>
 </body>
 </html>

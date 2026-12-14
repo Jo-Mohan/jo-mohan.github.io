@@ -5,51 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Home</title>
   <link rel="stylesheet" href="/assets/styles.css" />
-  <meta name="theme-color" content="#C15F3C" />
+  <meta name="theme-color" content="#102A43" />
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="apple-touch-icon" href="/assets/favicon.png">
 </head>
 <body>
-  <header>
-    <nav class="navbar" aria-label="Main navigation">
-      <div class="logo">Jo&nbsp;Mohan</div>
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-      <ul class="nav-links">
-  <li><a href="/">Home</a></li>
-  <li><a href="/visualizations/">Visualizations</a></li>
-  <li><a href="/blog/">Blog</a></li>
-  <li><a href="/work/">Work</a></li>
-  <li><a href="/graph/">Knowledge Graph</a></li>
-      </ul>
-    </nav>
-  </header>
+  <header class="site-header"></header>
   <main class="container fade-in">
   <section class="about">
     <div class="about-wrapper">
       <img
-        src="/assets/IMG_0100.JPG"
+        src="/assets/headshot.jpg"
         alt="Portrait of Jo Mohan"
         class="headshot"
       />
-
       <div class="about-text">
         <h1>About Me</h1>
         <p>
-          I am currently a junior at the University of Illinois Urbana-Champaign
-          studying Computer Science and Mathematics. On this site, you can find
-          my personal projects, fun visualizations, blog posts, and
-          my academic work.
+          I am a recent graduate of the University of Illinois Urbana-Champaign
+          with a degree in Computer Science and Mathematics. I'm currently based out of San Francisco working as a software engineer at Stripe. On this site, you can find
+          a bit more about me, my work, and my interests.
         </p>
         <p>
           Outside of academics, I enjoy weightlifting, playing poker, and
-          collecting Funko Pops. I also have a passion for videogames and have
+          learning new instruments (currently the guitar). I also have a passion for videogames and have
           owned most consoles you could think of.
         </p>
         <p>
           <b>News:</b><br />
-          <i>06/2026:</i> I'll be joining Geneva Trading as a Quantitative Trading Intern! <br /><br />
+          <i>01/2027:</i> I'll be joining Stripe full-time as a Software Engineer! <br /><br />
           <i>01/2026:</i> I'll be joining Stripe as a SWE Intern in the bay for next semester. <br /><br />
-          <i>10/2025:</i> I recently published a blog post on Procedural Generation. Check it out on the
+          <i>10/2025:</i> I published a blog post on Procedural Generation. Check it out on the
           <a href="/blog/">Blog</a> page!
         </p>
       </div>
@@ -57,33 +43,8 @@
   </section>
 </main>
 
-<footer>
-  <nav class="social" aria-label="Social links" style="display:flex;justify-content:center;gap:18px;padding:16px 0;">
-    
-    <a href="https://www.linkedin.com/in/jotishwar-mohan" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" 
-           alt="LinkedIn" width="24" height="24" style="filter:invert(0);">
-    </a>
-
-    <a href="https://github.com/Jo-Mohan" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" 
-           alt="GitHub" width="24" height="24" style="filter:invert(0);">
-    </a>
-
-    <a href="mailto:jomohan1155@gmail.com" aria-label="Email">
-      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/gmail.svg" 
-           alt="Email" width="24" height="24" style="filter:invert(0);">
-    </a>
-
-  <a href="/assets/resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Resume">
-      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/adobeacrobatreader.svg" 
-           alt="Resume" width="24" height="24" style="filter:invert(0);">
-    </a>
-
-  </nav>
-</footer>
+<footer class="site-footer"></footer>
 
   <script src="/assets/scripts.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </body>
 </html>
