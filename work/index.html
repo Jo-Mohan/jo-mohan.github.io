@@ -77,14 +77,12 @@
       <h2 id="projects-heading">Projects</h2>
       <div class="tiles">
         <a class="tile" href="/work/perlin.html">
-          <canvas class="tile-visual" id="perlin-preview" width="480" height="270" aria-hidden="true"></canvas>
+          <canvas class="tile-visual" id="perlin-art" aria-hidden="true"></canvas>
           <h3>Perlin noise sandbox</h3>
           <p>A 3D terrain built from Perlin noise. Change frequency and amplitude and watch the surface respond.</p>
         </a>
         <a class="tile" href="https://github.com/Advay-K1/IMC_Prosperity" target="_blank" rel="noopener noreferrer">
-          <div class="tile-visual rank" role="img" aria-label="60th of 3,000 teams: the top 2 percent">
-            <span class="hit"></span><span class="hit"></span>
-          </div>
+          <canvas class="tile-visual" id="prosperity-art" role="img" aria-label="A simulated order book and trade tape drawn in text"></canvas>
           <h3>IMC Prosperity 2025</h3>
           <p>Placed 60th of 3,000 teams in IMC's algorithmic trading competition, with stat-arb, Black-Scholes, and mean-reversion strategies across 5 instruments. I built a discrete-event order book simulator to test them and parsed 150k+ tick-level rows into 30 diagnostic plots for PnL attribution.</p>
         </a>
@@ -95,12 +93,39 @@
 
   <script src="/assets/scripts.js"></script>
   <script>
-    // Prosperity: 100 cells, one per percentile; the first two are filled.
-    const rank = document.querySelector('.rank');
-    rank.insertAdjacentHTML('beforeend', '<span></span>'.repeat(98));
+    // Animates a canvas as a cols x rows grid of characters at fps frames per second.
+    // frame(t) returns pick(x, y), which gives [char, color] or nothing for each cell.
+    const ascii = (canvas, cols, rows, fps, frame) => {
+      let ctx, w, h, cw, ch, pick, prev = -Infinity;
+      const size = () => {
+        const dpr = devicePixelRatio || 1;
+        w = canvas.clientWidth; h = canvas.clientHeight;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+        cw = w / (cols + 1); ch = h / (rows + 1);
+        ctx.font = `${Math.floor(ch * 0.9)}px ui-monospace, Menlo, monospace`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+      };
+      const draw = () => {
+        ctx.clearRect(0, 0, w, h);
+        for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+          const cell = pick(x, y);
+          if (cell && cell[0] && cell[0] !== ' ') { ctx.fillStyle = cell[1]; ctx.fillText(cell[0], (x + 1) * cw, (y + 1) * ch); }
+        }
+      };
+      const loop = (t) => {
+        if (t - prev >= 1000 / fps) { prev = t; pick = frame(t); draw(); }
+        requestAnimationFrame(loop);
+      };
+      size();
+      addEventListener('resize', () => { size(); draw(); });
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { pick = frame(0); draw(); }
+      else requestAnimationFrame(loop);
+    };
 
-    // Perlin preview: 2D gradient noise drawn as banded contours in the site's blues.
-    const cv = document.getElementById('perlin-preview'), ctx = cv.getContext('2d');
+    // Perlin: gradient noise as a drifting island map. Low ground is water; land darkens and densifies with height.
     const P = Array.from({ length: 256 }, (_, i) => i).sort(() => Math.random() - 0.5);
     const g = (i, j) => { const a = P[(P[i & 255] + j) & 255] / 256 * Math.PI * 2; return [Math.cos(a), Math.sin(a)]; };
     const fade = (t) => t * t * t * (t * (t * 6 - 15) + 10);
@@ -110,14 +135,46 @@
       const u = fade(fx), v = fade(fy), l = (a, b, t) => a + (b - a) * t;
       return l(l(d(0, 0), d(1, 0), u), l(d(0, 1), d(1, 1), u), v);
     };
-    const img = ctx.createImageData(cv.width, cv.height);
-    for (let y = 0; y < cv.height; y++) for (let x = 0; x < cv.width; x++) {
-      const n = noise(x / 90, y / 90) + 0.5 * noise(x / 45, y / 45);
-      const band = Math.floor((n + 1) * 6) / 12;
-      const k = (y * cv.width + x) * 4;
-      img.data.set([16 + band * 200, 42 + band * 190, 67 + band * 180, 255], k);
-    }
-    ctx.putImageData(img, 0, 0);
+    // Cells are 1.5x taller than wide, so y is scaled by 1.5 to keep the terrain round.
+    const land = [['~', '#9DC3E6'], ['~', '#5E95C8'], ['.', '#8FA9BC'], [':', '#6F8DA3'], ['+', '#3E5F78'], ['*', '#24435C'], ['#', '#102A43'], ['@', '#0B1B2B']];
+    ascii(document.getElementById('perlin-art'), 56, 21, 12, (t) => {
+      const dx = t * 0.0012;
+      return (x, y) => {
+        const h = 1.5 * (noise((x + dx) / 18, y / 12) + 0.35 * noise((x + dx) / 7, y / 4.7));
+        return land[Math.max(0, Math.min(7, Math.floor((h + 0.45) * 5.5)))];
+      };
+    });
+
+    // Prosperity: a simulated order book. Prices follow a random walk in 0.05 ticks around 100.
+    const levels = 6, size = () => 4 + Math.floor(Math.random() * 40);
+    let best = 2000, asks = Array.from({ length: levels }, size), bids = Array.from({ length: levels }, size), tape = [];
+    const px = (k) => (k * 0.05).toFixed(2).padStart(6);
+    const bar = (n) => (n < 10 ? ' ' : '') + n + ' ' + '='.repeat(Math.min(9, Math.ceil(n / 5)));
+    const step = () => {
+      const r = Math.random();
+      if (r < 0.15) { best++; bids.unshift(size()); bids.pop(); asks.shift(); asks.push(size()); }
+      else if (r < 0.3) { best--; asks.unshift(size()); asks.pop(); bids.shift(); bids.push(size()); }
+      asks = asks.map((n) => Math.max(1, Math.min(60, n + Math.round((Math.random() - 0.5) * 6))));
+      bids = bids.map((n) => Math.max(1, Math.min(60, n + Math.round((Math.random() - 0.5) * 6))));
+      if (Math.random() < 0.6) {
+        const buy = Math.random() < 0.5;
+        tape.unshift([(buy ? 'B ' : 'S ') + String(1 + Math.floor(Math.random() * 30)).padStart(2) + ' ' + px(buy ? best + 1 : best), buy]);
+        tape = tape.slice(0, 13);
+      }
+    };
+    for (let i = 0; i < 20; i++) step();
+    ascii(document.getElementById('prosperity-art'), 40, 14, 4, () => {
+      step();
+      const lines = [['Simulated book          Trades', '#4A6C7A']];
+      for (let i = levels - 1; i >= 0; i--) lines.push([px(best + 1 + i) + ' ' + bar(asks[i]), '#7D9BB2']);
+      lines.push(['-- spread 0.05 --', '#1665A3']);
+      for (let i = 0; i < levels; i++) lines.push([px(best - i) + ' ' + bar(bids[i]), '#102A43']);
+      return (x, y) => {
+        const trade = y >= 1 && tape[y - 1];
+        if (x >= 24 && y >= 1) return trade && [trade[0][x - 24], trade[1] ? '#102A43' : '#7D9BB2'];
+        return [lines[y][0][x], lines[y][1]];
+      };
+    });
   </script>
 </body>
 </html>

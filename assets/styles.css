@@ -555,23 +555,9 @@ a.tile:focus-visible h3 { color: var(--color-accent); }
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
+  background: #EEF3F7;
 }
 
-.rank {
-  display: grid;
-  grid-template-columns: repeat(10, 12px);
-  gap: 5px;
-  place-content: center;
-  background: #E9EFF4;
-}
-
-.rank span {
-  aspect-ratio: 1;
-  border-radius: 2px;
-  background: #CCD9E3;
-}
-
-.rank .hit { background: var(--color-primary); }
 
 /* Life: covers and photos. Empty sections stay hidden. */
 .media-section:not(:has(img, iframe, video)) { display: none; }
