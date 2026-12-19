@@ -12,7 +12,7 @@
   <header class="site-header"></header>
   <main class="container fade-in">
     <h1>Work</h1>
-    <p>Where I've worked, what I've built, and a few things I made to understand an idea better.</p>
+    <p>Places I've worked and a few things I've built along the way.</p>
 
     <!-- One column per month, Aug 2023 (line 1) to Dec 2027 (line 54).
          Labels alternate above/below the line; each label ends where the next one on its side starts. -->
@@ -46,28 +46,28 @@
           <h3>Geneva Trading <span>Quantitative Research Intern</span></h3>
           <p class="meta">Commodities &amp; Prediction Markets, Chicago <time>May – Aug 2026</time></p>
           <p>
-            I researched the microstructure of Kalshi's 15-minute BTC markets, pricing contracts off Deribit spot to find mispricings, and developed a strategy quoting 100-lot bids that generated $10K/month in backtested PnL. To support the research, I built a tick-level pipeline storing top-of-book Kalshi data for 50+ series in Parquet with 6 months of history, and integrated <i>KDB+/q</i> for in-process analytics, cutting feature computation time by 60% versus pandas across 10M+ daily ticks.
+            Priced Kalshi's 15-minute bitcoin markets off Deribit and built a strategy around where they disagreed.
           </p>
         </article>
         <article class="job" id="stripe">
           <h3>Stripe <span>Software Engineering Intern</span></h3>
           <p class="meta">Core Tech Data, San Francisco <time>Jan – May 2026</time></p>
           <p>
-            I worked on the streaming infrastructure behind Stripe's Risk and Payment data, building Scala and Java <i>Flink</i> jobs in a Kafka-based system processing 400M daily events. I decoupled the Risk and Payment pipelines, which serve 20+ internal teams, reducing p99 latency by 18%, and refactored stateful operators to isolate failures, shrinking the blast radius of cross-path incidents by 30%. I'll be returning to Stripe full-time as a Software Engineer in January 2027.
+            Pulled apart the streaming pipelines behind Stripe's risk and payment data. Heading back full-time in January 2027.
           </p>
         </article>
         <article class="job" id="capitalone">
           <h3>Capital One <span>Software Engineering Intern</span></h3>
           <p class="meta">Card Tech ML, McLean <time>May – Aug 2025</time></p>
           <p>
-            I sped up ML retraining cycles by 20% through automated data validation pipelines and Kubeflow integration. I saved an estimated $50k annually by implementing Kubernetes exit handlers to automate persistent volume and PVC cleanup, and cut debugging time by 40% across 150 weekly Dask cluster runs with pod-level tagging. During the company hackathon, I worked with a team of interns to build <i>Clarity</i>, a Chrome extension that linked with GitHub to summarize large codebases using the GPT-4 API. It won first place.
+            Sped up model retraining and cleaned up Kubernetes leftovers. Also won the company hackathon with Clarity, a Chrome extension that summarizes codebases.
           </p>
         </article>
         <article class="job" id="intel">
           <h3>Intel <span>Security Software Engineering Intern</span></h3>
           <p class="meta">Remote Access, Folsom <time>May 2024 – Jan 2025</time></p>
           <p>
-            Over the summer, I worked in Linux lab servers testing network traffic analysis tools, validating 1M+ packets and 50K sessions per server. I was extended an offer to keep working remotely during the school year, where I automated SSL certificate rotation across 3,000 Palo Alto firewalls with <i>Ansible</i>, cutting renewal time in half.
+            Tested network traffic tools in the lab, then automated certificate rotation across 3,000 firewalls.
           </p>
         </article>
       </div>
@@ -79,12 +79,12 @@
         <a class="tile" href="/work/perlin.html">
           <canvas class="tile-visual" id="perlin-art" aria-hidden="true"></canvas>
           <h3>Perlin noise sandbox</h3>
-          <p>A 3D terrain built from Perlin noise. Change frequency and amplitude and watch the surface respond.</p>
+          <p>A 3D terrain you can reshape with a couple of sliders.</p>
         </a>
         <a class="tile" href="https://github.com/Advay-K1/IMC_Prosperity" target="_blank" rel="noopener noreferrer">
           <canvas class="tile-visual" id="prosperity-art" role="img" aria-label="A simulated order book and trade tape drawn in text"></canvas>
           <h3>IMC Prosperity 2025</h3>
-          <p>Placed 60th of 3,000 teams in IMC's algorithmic trading competition, with stat-arb, Black-Scholes, and mean-reversion strategies across 5 instruments. I built a discrete-event order book simulator to test them and parsed 150k+ tick-level rows into 30 diagnostic plots for PnL attribution.</p>
+          <p>Finished 60th of 3,000 teams in IMC's trading competition.</p>
         </a>
       </div>
     </section>

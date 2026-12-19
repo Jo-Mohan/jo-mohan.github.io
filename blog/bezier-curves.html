@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bézier Curves: Splines and Their Use Cases</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/favicon.png" />
+  <script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['\\(', '\\)']],
+      displayMath: [['\\[','\\]']],
+      packages: {'[+]': ['noerrors']},
+    },
+    options: {
+      skipHtmlTags: ['script','noscript','style','textarea','pre','code'],
+    },
+    svg: { fontCache: 'global' }
+  };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <header class="site-header"></header>
+
+  <main class="container fade-in">
+    <article class="card">
+      <header style="margin-bottom:12px;">
+        <h1>Bézier Curves: Splines and Their Use Cases</h1>
+        <p class="meta">December 2026 &middot; By Jo Mohan</p>
+      </header>
+
+      <section>
+        <h3>Introduction</h3>
+        <p>
+          Most smooth curves you see on a screen are Bézier curves: the letters in this sentence, a camera gliding through a cutscene,
+          the arc a game shows when you aim a throw.
+        </p>
+        <p>
+          Paul de Casteljau at Citroën and Pierre Bézier at Renault came up with them separately in the late 1950s and 60s, both
+          trying to describe car body panels to a computer. They stuck around for a simple reason: a few control points are enough to
+          describe a curve, and the curve is cheap to compute.
+        </p>
+      </section>
+
+      <section>
+        <h3>From Lines to Curves</h3>
+        <p>
+          It all starts with linear interpolation. Given two points \(P_0\) and \(P_1\) and a value \(t\) between 0 and 1, the point
+        </p>
+        <p>
+          \[
+            L(t) = (1 - t)\,P_0 + t\,P_1
+          \]
+          moves from \(P_0\) at \(t = 0\) to \(P_1\) at \(t = 1\).
+        </p>
+        <p>
+          If you interpolate between two points that are themselves interpolating, the path bends. With three control points, that
+          gives the <em>quadratic</em> Bézier curve:
+        </p>
+        <p>
+          \[
+            B(t) = (1 - t)^2 P_0 + 2(1 - t)t\,P_1 + t^2 P_2
+          \]
+          The curve never actually touches the middle point \(P_1\). It just pulls the curve toward it.
+        </p>
+        <p>
+          Four control points give a <em>cubic</em> curve. That's the one you'll see most in graphics, since its two middle points
+          control the direction at each end separately. In general, a curve of degree \(n\) is a weighted sum of its control points:
+        </p>
+        <p>
+          \[
+            B(t) = \sum_{i=0}^{n} b_{i,n}(t)\,P_i, \qquad b_{i,n}(t) = \binom{n}{i}\, t^i (1 - t)^{n - i}
+          \]
+          The weights \(b_{i,n}\) are called <em>Bernstein polynomials</em>.
+        </p>
+      </section>
+
+      <section>
+        <h3>Properties Worth Knowing</h3>
+        <p>
+          The Bernstein weights are never negative and always add up to 1 (they're the terms of the binomial expansion of
+          \(\big((1 - t) + t\big)^n\)). That gives three useful properties:
+        </p>
+        <ul>
+          <li><strong>Endpoints.</strong> \(B(0) = P_0\) and \(B(1) = P_n\), so the curve starts and ends exactly where you put it.</li>
+          <li><strong>End tangents.</strong> \(B'(0) = n(P_1 - P_0)\) and \(B'(1) = n(P_n - P_{n-1})\), so the first and last segments
+            of the control polygon set the direction the curve leaves and arrives.</li>
+          <li><strong>Convex hull.</strong> Every point on the curve is a convex combination of the control points, so the curve never
+            leaves their convex hull. Games use this as a cheap collision check: test the hull first, and only look closer if it hits.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>De Casteljau's Algorithm</h3>
+        <p>
+          You don't actually need to expand the polynomial to draw the curve. You can just repeat the linear interpolation from before:
+          take each pair of neighboring points and replace it with the point a fraction \(t\) of the way between them.
+        </p>
+        <p>
+          \[
+            P_i^{(k)} = (1 - t)\,P_i^{(k-1)} + t\,P_{i+1}^{(k-1)}, \qquad P_i^{(0)} = P_i
+          \]
+          Each round leaves one fewer point, and after \(n\) rounds the last one left is \(B(t)\). It only uses addition and
+          multiplication, it's numerically stable, and it splits the curve in two at \(t\) for free.
+        </p>
+        <p>Try dragging the control points below and moving the slider to see it in action.</p>
+        <figure style="margin: 1.25rem 0;">
+          <canvas id="bezier-demo" style="display:block; width:100%; aspect-ratio:16/9; background:#F4F7FA; border-radius:8px; touch-action:none; cursor:grab;" aria-label="Interactive cubic Bézier curve with draggable control points"></canvas>
+          <label style="display:flex; align-items:center; gap:0.75rem; margin-top:0.75rem; font-size:0.9rem; color:var(--color-muted);">
+            t <input id="bezier-t" type="range" min="0" max="1" step="0.01" value="0.5" style="flex:1;" />
+            <output id="bezier-t-value">0.50</output>
+          </label>
+          <figcaption class="meta">Grey: the control polygon. Blue: the de Casteljau construction at \(t\). Navy: the curve.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h3>In Games</h3>
+        <!-- ANECDOTE: a game where you noticed a smooth camera move, aiming arc, or animation, and what it felt like. -->
+        <p>
+          <strong>Throwing arcs.</strong> When a game shows where a grenade will land, it's drawing a parabola, and a parabola is exactly
+          a quadratic Bézier curve. If a projectile launches from \(P_0\) with velocity \(\mathbf{v}\) and lands at \(P_2\) after time
+          \(T\), the control point is
+        </p>
+        <p>
+          \[
+            P_1 = P_0 + \tfrac{T}{2}\,\mathbf{v}
+          \]
+          This comes from the end tangent property. In curve time, the starting velocity is \(T\mathbf{v}\), and that has to equal
+          \(B'(0) = 2(P_1 - P_0)\). Three points describe the whole flight, so the preview is cheap to redraw every frame.
+        </p>
+        <p>
+          <strong>Camera paths.</strong> Cutscene cameras and on-rails sections usually follow a chain of cubic segments. A designer
+          places the points the camera passes through, and the middle control points shape how it swings between them.
+        </p>
+        <p>
+          To keep the camera from jerking where two segments \(P\) and \(Q\) meet, the join has to be smooth: \(Q_0 = P_3\) and
+          \(Q_1 - Q_0 = P_3 - P_2\). In other words, the control points on either side of the joint mirror each other. This is called
+          \(C^1\) continuity, and it's why curve editors move both handles of a point together.
+        </p>
+        <p>
+          <strong>Easing.</strong> Menus, health bars and other UI animations almost never move at a constant speed. They ease in and
+          out along a cubic Bézier curve from \((0, 0)\) to \((1, 1)\), where the x-axis is time and the y-axis is progress. CSS lets you
+          set this directly with <code>cubic-bezier(x1, y1, x2, y2)</code>, which are the coordinates of the two middle control points.
+        </p>
+      </section>
+
+      <section>
+        <h3>On the Wall</h3>
+        <!-- ANECDOTE: a bouldering problem you remember, especially one with a dyno or a move that finally clicked. -->
+        <p>
+          Bouldering turns out to be a pretty good way to think about splines. A route is a sequence of holds, and good climbers move
+          between them in one smooth line instead of a bunch of separate lunges.
+        </p>
+        <p>
+          If you model the path of your hips as a chain of cubic segments, with each hold as a joint, the \(C^1\) condition from above
+          becomes advice every climbing coach gives: the direction you come into a hold should flow into the direction you leave it.
+          Stopping dead at every hold breaks that smoothness, and it tires you out a lot faster.
+        </p>
+        <p>
+          A <em>dyno</em> is the opposite. Once you let go of the wall, gravity is the only thing acting on you, so your center of mass
+          follows a parabola, the same quadratic Bézier as the throwing arc. Your launch point and the target hold are \(P_0\) and
+          \(P_2\), and your push off the wall sets \(P_1\). Committing to a dyno is basically picking a control point and trusting the
+          curve.
+        </p>
+      </section>
+
+      <footer style="margin-top:16px;">
+        <a class="back-chip" href="/blog/" aria-label="Back to Blog">← Back to Blog</a>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer"></footer>
+
+  <script src="/assets/scripts.js"></script>
+  <script>
+    // Cubic Bézier with draggable control points and a de Casteljau construction at t.
+    const canvas = document.getElementById('bezier-demo'), slider = document.getElementById('bezier-t'), out = document.getElementById('bezier-t-value');
+    const pts = [[0.12, 0.8], [0.3, 0.15], [0.72, 0.15], [0.88, 0.75]];
+    const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+    const levels = (ps, t) => { const out = [ps]; while (ps.length > 1) { ps = ps.slice(1).map((p, i) => lerp(ps[i], p, t)); out.push(ps); } return out; };
+    let ctx, w, h, drag = -1;
+    const size = () => {
+      const dpr = devicePixelRatio || 1;
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx = canvas.getContext('2d'); ctx.scale(dpr, dpr);
+    };
+    const xy = (p) => [p[0] * w, p[1] * h];
+    const line = (ps, color, width) => {
+      ctx.beginPath(); ps.forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](...xy(p)));
+      ctx.strokeStyle = color; ctx.lineWidth = width; ctx.stroke();
+    };
+    const dot = (p, color, r) => { ctx.beginPath(); ctx.arc(...xy(p), r, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill(); };
+    const draw = () => {
+      const t = +slider.value;
+      out.textContent = t.toFixed(2);
+      ctx.clearRect(0, 0, w, h);
+      line(pts, '#B9CDDD', 1.5);
+      const curve = Array.from({ length: 101 }, (_, i) => levels(pts, i / 100).pop()[0]);
+      line(curve, '#102A43', 3);
+      const lv = levels(pts, t);
+      lv.slice(1, -1).forEach((ps) => { line(ps, '#1665A3', 1.5); ps.forEach((p) => dot(p, '#1665A3', 4)); });
+      pts.forEach((p) => dot(p, '#4A6C7A', 7));
+      dot(lv[lv.length - 1][0], '#102A43', 7);
+    };
+    const at = (e) => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+    canvas.addEventListener('pointerdown', (e) => {
+      const [x, y] = at(e);
+      drag = pts.findIndex((p) => Math.hypot((p[0] - x) * w, (p[1] - y) * h) < 18);
+      if (drag >= 0) { canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'grabbing'; }
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (drag < 0) return;
+      const [x, y] = at(e);
+      pts[drag] = [Math.min(0.97, Math.max(0.03, x)), Math.min(0.95, Math.max(0.05, y))];
+      draw();
+    });
+    canvas.addEventListener('pointerup', () => { drag = -1; canvas.style.cursor = 'grab'; });
+    slider.addEventListener('input', draw);
+    addEventListener('resize', () => { size(); draw(); });
+    size(); draw();
+  </script>
+</body>
+</html>

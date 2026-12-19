@@ -35,66 +35,129 @@
         <p class="meta">October 2025 &middot; By Jo Mohan</p>
       </header>
 
-
-     <section>
-  <h3>Introduction</h3>
-  <p>
-    Procedural generation is a mathematical technique used in game development to create vast worlds through a set of rules rather than manual modeling. 
-    Instead of outlining every detail for the terrain, devs can uses algorithms that simulate natural variation.
-  </p>
-</section>
-
-<section>
-  <h3>Core Generation Concepts</h3>
-  <p>
-    <strong>Perlin noise</strong> is a gradient-based noise function that produces continuous, flowing patterns rather than abrupt randomness. 
-    It assigns random gradient vectors to lattice points on a grid and interpolates between them, yielding smooth transitions. 
-    In mathematical terms, we can view the noise as a function \(\mathcal{N}(x, y)\) built from multiple <em>octaves</em> with each adding finer detail at a higher frequency but lower amplitude:
-  </p>
-
-  <p>
-    \[
-      \mathcal{N}(x, y) = \sum_{i=1}^{k} A_i \, \mathrm{noise}(f_i x, f_i y)
-    \]
-    where \(A_i\) controls the amplitude and \(f_i\) the frequency of the \(i^{\text{th}}\) octave. 
-    This hierarchical combination creates the familiar “coherent noise” textures used in terrain, clouds, and water.
-  </p>
-
-  <p>
-    <strong>Fractals</strong> are functions that exhibit self-similarity across scales. 
-    A common example is the <em>fractal Brownian motion</em> (fBm), which recursively sums scaled copies of noise functions:
-  </p>
-
-  <p>
-    \[
-      \mathcal{F}(x, y) = \sum_{i=1}^{k} \frac{1}{2^i} \, \mathcal{N}(2^i x, 2^i y)
-    \]
-    This generates structures with repeating detail at every zoom level which is useful for something self similar such as a coastline.
-  </p>
-
-  <p>
-    We can also blend different terrain characteristics using a <em>fade parameter</em> \(\alpha(x, y)\) to smoothly transition between noise and fractal regions:
-  </p>
-
-  <p>
-    \[
-      H(x, y) = \alpha(x, y)\,\mathcal{N}(x, y) + \big(1 - \alpha(x, y)\big)\,\mathcal{F}(x, y)
-    \]
-    Here, \(H(x, y)\) represents the resulting height map and allows for a linear combination of noise and fractal.
-  </p>
-</section>
-
       <section>
-        <h3>Sandbox</h3>
+        <h3>Introduction</h3>
         <p>
-          <p class="muted">Try the interactive <b><a href="/work/perlin.html"> 3D Perlin noise visualization</a></b> to explore parameter effects described above.</p>
+          Procedural generation is how games build huge worlds without anyone placing every tree by hand. Instead of designing the
+          terrain directly, you write the rules and let an algorithm fill in the details.
+        </p>
+        <p>
+          This post covers the math behind it, mostly Perlin noise and fractals, and then looks at how a few games I've played use it.
         </p>
       </section>
 
       <section>
-        <h3>Practical Examples</h3>
+        <h3>Core Generation Concepts</h3>
+        <p>
+          <strong>Perlin noise</strong> is the starting point. Pure randomness looks like TV static, which is useless for terrain.
+          Perlin noise fixes that by putting random gradient vectors on the points of a grid and smoothly interpolating between them,
+          so nearby points end up with similar values.
+        </p>
+        <p>
+          One layer of noise is pretty bland on its own, so we stack several layers called <em>octaves</em>. Each one has a higher
+          frequency and a lower amplitude than the last, which adds finer detail:
+        </p>
+        <p>
+          \[
+            \mathcal{N}(x, y) = \sum_{i=1}^{k} A_i \, \mathrm{noise}(f_i x, f_i y)
+          \]
+          Here \(A_i\) is the amplitude and \(f_i\) the frequency of the \(i^{\text{th}}\) octave. This is the "coherent noise" you
+          see in terrain, clouds and water.
+        </p>
+        <p>
+          <strong>Fractals</strong> take that idea further. A fractal looks similar at every scale, and <em>fractal Brownian
+          motion</em> (fBm) gets there by halving the amplitude and doubling the frequency with each octave:
+        </p>
+        <p>
+          \[
+            \mathcal{F}(x, y) = \sum_{i=1}^{k} \frac{1}{2^i} \, \mathcal{N}(2^i x, 2^i y)
+          \]
+          The result has detail no matter how far you zoom in, which is exactly what you want for something like a coastline.
+        </p>
+        <p>
+          You can also blend the two. A <em>fade parameter</em> \(\alpha(x, y)\) between 0 and 1 controls how much of each you get
+          at every point:
+        </p>
+        <p>
+          \[
+            H(x, y) = \alpha(x, y)\,\mathcal{N}(x, y) + \big(1 - \alpha(x, y)\big)\,\mathcal{F}(x, y)
+          \]
+          \(H(x, y)\) is the final height map. Where \(\alpha\) is close to 1 you get smooth noise, and where it's close to 0 you get
+          rougher fractal detail.
+        </p>
+      </section>
 
-        <p>(Coming soon.)</p>
+      <section>
+        <h3>Sandbox</h3>
+        <p>If you want to see these parameters in action, I built a <a href="/work/perlin.html">3D Perlin noise sandbox</a> you can play with.</p>
+      </section>
+
+      <section>
+        <h3>Practical Examples</h3>
+        <p>
+          Here's how three games I like use this stuff. Minecraft builds its entire world out of noise. Hades and Enter the Gungeon
+          barely use noise at all. They take rooms a designer made by hand and arrange them procedurally.
+        </p>
+
+        <h4>Minecraft: a world from a seed</h4>
+        <!-- ANECDOTE: a Minecraft world or seed you remember, e.g. the first time you found a huge cave or mountain range. -->
+        <p>
+          Every Minecraft world starts from one number, the seed. The seed sets the gradient vectors behind all the noise functions,
+          which is why two people using the same seed get the exact same world.
+        </p>
+        <p>
+          Terrain height works a lot like the octave sum above. Low-frequency octaves decide where continents and oceans go, and
+          high-frequency octaves add hills and rough patches on top.
+        </p>
+        <p>
+          Since the Caves &amp; Cliffs update, the game samples several noise fields at every block (continentalness, erosion, and
+          "peaks and valleys", among others) and combines them into one 3D density. Anywhere the density is positive is solid.
+        </p>
+        <p>
+          Caves come from the same idea. Take two independent noise fields \(\mathcal{N}_1\) and \(\mathcal{N}_2\) and carve out every
+          block where both are close to zero:
+        </p>
+        <p>
+          \[
+            \text{carve}(x, y, z) \iff \lvert \mathcal{N}_1(x, y, z) \rvert &lt; \varepsilon \;\text{ and }\; \lvert \mathcal{N}_2(x, y, z) \rvert &lt; \varepsilon
+          \]
+          Each condition on its own picks out a thin sheet. Where the two sheets cross, you get a thin, winding tube, which is the idea
+          behind the long spaghetti caves you run into while mining.
+        </p>
+
+        <h4>Hades: handmade rooms, random order</h4>
+        <!-- ANECDOTE: a favourite Hades run, weapon, or the moment a run came together. -->
+        <p>
+          Every chamber in Hades is built by hand, which is why the fights always feel deliberate. What changes between runs is which
+          chambers you get, the order you get them in, and the reward behind each door.
+        </p>
+        <p>
+          A simple way to model this is weighted sampling. If the chambers in a region have weights \(w_1, \dots, w_n\), the next one
+          is picked with probability
+        </p>
+        <p>
+          \[
+            P(\text{chamber } i) = \frac{w_i}{\sum_{j=1}^{n} w_j}
+          \]
+          Setting a weight to zero keeps a chamber you just cleared from showing up again right away, and the rewards can be balanced so
+          you don't get five of the same thing in a row. Showing the reward on each door before you pick turns the randomness into a
+          choice, which is a big part of why every run feels like yours.
+        </p>
+
+        <h4>Enter the Gungeon: floors as graphs</h4>
+        <!-- ANECDOTE: a Gungeon floor, boss, or gun you remember. -->
+        <p>
+          Enter the Gungeon works one level higher. Each floor starts as a small hand-made graph \(G = (V, E)\) that describes its
+          shape: an entrance, some combat rooms, a shop, a chest room, and the boss. The devs call these <em>flows</em>.
+        </p>
+        <p>
+          To generate a floor, the game assigns a hand-built room \(r(v)\) to each node \(v \in V\) so that every edge
+          \((u, v) \in E\) lines up with a door in both rooms. Then it lays the rooms out on the grid without overlapping.
+        </p>
+        <p>
+          The graph keeps the pacing consistent, so you always hit a shop before the boss, while the room picks and layout make every
+          floor different. Compared to Minecraft, the randomness is in the structure instead of the terrain.
+        </p>
       </section>
 
       <footer style="margin-top:16px;">
