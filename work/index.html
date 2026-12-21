@@ -14,29 +14,24 @@
     <h1>Work</h1>
     <p>Places I've worked and a few things I've built along the way.</p>
 
-    <!-- One column per month, Aug 2023 (line 1) to Dec 2027 (line 54).
-         Labels alternate above/below the line; each label ends where the next one on its side starts. -->
+    <!-- Dates are year-month, end month included. A bar with no data-to is ongoing.
+         The script below turns them into grid columns, one per month, and keeps "now" current.
+         Labels alternate above/below the line; each ends where the next one on its side starts. -->
     <nav class="timeline" aria-label="Career timeline">
       <span class="tl-line"></span>
-      <span class="tl-college" style="grid-column:1/41" title="UIUC, August 2023 to December 2026"></span>
-      <span class="tl-bar" style="grid-column:10/19"></span>
-      <span class="tl-bar" style="grid-column:22/26;--d:.1s"></span>
-      <span class="tl-bar" style="grid-column:30/35;--d:.2s"></span>
-      <span class="tl-bar" style="grid-column:34/38;--d:.3s"></span>
-      <span class="tl-dot" style="grid-column:41/42" title="Graduated from UIUC, December 2026"></span>
-      <span class="tl-bar next" style="grid-column:42/54;--d:.4s"></span>
-      <span class="tl-label" style="grid-column:1/10">UIUC</span>
-      <a class="tl-label" href="#intel" style="grid-column:10/30">Intel</a>
-      <a class="tl-label" href="#stripe" style="grid-column:30/41">Stripe</a>
-      <span class="tl-label" style="grid-column:41/54">Graduated</span>
-      <a class="tl-label down" href="#capitalone" style="grid-column:22/34">Capital One</a>
-      <a class="tl-label down" href="#geneva" style="grid-column:34/42">Geneva</a>
-      <a class="tl-label down" href="#stripe" style="grid-column:42/54">Stripe, full-time</a>
-      <span class="tl-year" style="grid-column:1/6">2023</span>
-      <span class="tl-year" style="grid-column:6/18">2024</span>
-      <span class="tl-year" style="grid-column:18/30">2025</span>
-      <span class="tl-year" style="grid-column:30/42">2026</span>
-      <span class="tl-year" style="grid-column:42/54">2027</span>
+      <span class="tl-college" data-from="2023-08" data-to="2026-12" title="UIUC, August 2023 to December 2026"></span>
+      <span class="tl-bar" data-from="2024-05" data-to="2025-01"></span>
+      <span class="tl-bar" data-from="2025-05" data-to="2025-08" style="--d:.1s"></span>
+      <span class="tl-bar" data-from="2026-01" data-to="2026-05" style="--d:.2s"></span>
+      <span class="tl-bar" data-from="2026-05" data-to="2026-08" style="--d:.3s"></span>
+      <span class="tl-bar" data-from="2027-01" style="--d:.4s"></span>
+      <span class="tl-label" data-from="2023-08">UIUC</span>
+      <a class="tl-label" href="#intel" data-from="2024-05">Intel</a>
+      <a class="tl-label" href="#stripe" data-from="2026-01">Stripe</a>
+      <span class="tl-label" data-from="2026-12">Graduated</span>
+      <a class="tl-label down" href="#capitalone" data-from="2025-05">Capital One</a>
+      <a class="tl-label down" href="#geneva" data-from="2026-05">Geneva</a>
+      <a class="tl-label down" href="#stripe" data-from="2027-01">Stripe, full-time</a>
     </nav>
 
     <section aria-labelledby="experience-heading">
@@ -93,6 +88,49 @@
 
   <script src="/assets/scripts.js"></script>
   <script>
+    // Timeline: one column per month from the first date to a year past today.
+    {
+      const tl = document.querySelector('.timeline');
+      const month = (ym) => { const [y, m] = ym.split('-').map(Number); return y * 12 + m - 1; };
+      const items = [...tl.querySelectorAll('[data-from]')];
+      const start = Math.min(...items.map((e) => month(e.dataset.from)));
+      const today = new Date();
+      const now = today.getFullYear() * 12 + today.getMonth();
+      const end = now + 12;
+      const col = (m) => m - start + 1;
+      const span = (el, from, to) => { el.style.gridColumn = `${col(from)} / ${col(to) + 1}`; tl.append(el); };
+      const add = (cls, from, to, title) => {
+        const el = document.createElement('span');
+        el.className = cls;
+        if (title) el.title = title;
+        span(el, from, to);
+        return el;
+      };
+      tl.style.gridTemplateColumns = `repeat(${end - start + 1}, minmax(0, 1fr))`;
+
+      for (const el of items.filter((e) => !e.matches('.tl-label'))) {
+        const from = month(el.dataset.from);
+        if (el.dataset.to) { span(el, from, month(el.dataset.to)); continue; }
+        // Ongoing: solid until this month, dashed from here on, with the now dot at the seam.
+        if (now > from) span(el, from, now - 1);
+        else el.remove();
+        add('tl-bar next', Math.max(from, now), end).style.setProperty('--d', el.style.getPropertyValue('--d'));
+      }
+
+      for (const down of [false, true]) {
+        const row = items.filter((e) => e.matches('.tl-label') && e.matches('.down') === down);
+        row.forEach((el, i) => span(el, month(el.dataset.from), row[i + 1] ? month(row[i + 1].dataset.from) - 1 : end));
+      }
+
+      const label = today.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+      add('tl-dot', now, now, `Now, ${label}`);
+
+      for (let y = Math.floor(start / 12); y * 12 <= end; y++) {
+        const [a, b] = [Math.max(start, y * 12), Math.min(end, y * 12 + 11)];
+        add('tl-year', a, b).textContent = b - a >= 3 ? y : '';
+      }
+    }
+
     // Animates a canvas as a cols x rows grid of characters at fps frames per second.
     // frame(t) returns pick(x, y), which gives [char, color] or nothing for each cell.
     const ascii = (canvas, cols, rows, fps, frame) => {

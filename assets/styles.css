@@ -411,10 +411,9 @@ p, li, .container {
 }
 
 
-/* Work: career timeline on one shared line. One column per month, Aug 2023 to Dec 2027. */
+/* Work: career timeline on one shared line. Columns are set by the script in work/index.html. */
 .timeline {
   display: grid;
-  grid-template-columns: repeat(53, minmax(0, 1fr));
   grid-template-rows: auto 0.9rem auto auto;
   margin: 2rem 0 2.5rem;
   font-size: 0.9rem;
