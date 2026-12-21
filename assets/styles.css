@@ -135,18 +135,6 @@ body {
   margin-bottom: 0.5rem;
 }
 
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 1rem;
-}
-
-.gallery img {
-  width: 100%;
-  border-radius: var(--radius);
-  display: block;
-}
-
 a.read-more,
 article a {
   color: var(--color-primary);
@@ -559,32 +547,118 @@ a.tile:focus-visible h3 { color: var(--color-accent); }
 }
 
 
-/* Life: covers and photos. Empty sections stay hidden. */
-.media-section:not(:has(img, iframe, video)) { display: none; }
-
+/* Life: postcards and covers, built from the lists in life/index.html. */
+.postcards,
 .covers {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1.25rem;
-  margin-bottom: 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  align-items: start;
 }
 
-.covers figure { margin: 0; }
+.postcards { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
 
-.covers iframe,
-.covers video {
+.postcard {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  perspective: 1200px;
+  transform: rotate(-1deg);
+  transition: transform var(--transition);
+}
+.postcard:nth-child(even) { transform: rotate(1.2deg); }
+.postcard:nth-child(3n) { transform: rotate(-0.4deg); }
+.postcard:hover,
+.postcard:focus-visible { transform: rotate(0) translateY(-3px); }
+button.postcard { cursor: pointer; }
+
+.pc-front,
+.pc-back {
+  grid-area: 1 / 1;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(16, 42, 67, 0.12);
+  backface-visibility: hidden;
+  transition: transform 0.6s ease;
+}
+.pc-front { padding: 0.6rem 0.6rem 0; }
+.pc-front img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.pc-front span {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.55rem 0.1rem 0.6rem;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+.pc-front strong { color: var(--color-primary); font-weight: 600; }
+
+.pc-back {
+  transform: rotateY(180deg);
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 1rem;
+  padding: 1rem;
+  font-size: 0.9rem;
+}
+.pc-back p { margin: 0; border-right: 1px solid #D5DEE6; padding-right: 1rem; }
+.pc-back div { display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.8rem; color: var(--color-muted); }
+.pc-back div::before {
+  content: "";
+  align-self: flex-end;
+  width: 2.6rem;
+  height: 3rem;
+  border: 2px dashed #B7C6D3;
+  margin-bottom: auto;
+}
+.pc-back div span { border-bottom: 1px solid #D5DEE6; padding-bottom: 0.2rem; }
+
+.postcard.flipped .pc-front { transform: rotateY(-180deg); }
+.postcard.flipped .pc-back { transform: rotateY(0); }
+
+.covers figure { margin: 0; }
+.cover-play {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--color-primary);
+  cursor: pointer;
+}
+.cover-play img,
+.covers iframe {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
+  object-fit: cover;
   border: 0;
   border-radius: var(--radius);
-  background: var(--color-primary);
+  transition: transform var(--transition), opacity var(--transition);
 }
-
-.covers figcaption {
-  margin-top: 0.4rem;
-  font-size: 0.9rem;
-  color: var(--color-muted);
+.cover-play::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 3.2rem;
+  height: 3.2rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%23102A43'/%3E%3C/svg%3E") center / 60% no-repeat;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
-
-.gallery img { aspect-ratio: 4 / 5; object-fit: cover; }
+.cover-play:hover img { transform: scale(1.03); opacity: 0.9; }
+.covers figcaption { margin-top: 0.5rem; font-size: 0.9rem; color: var(--color-muted); }
+.covers figcaption strong { color: var(--color-primary); font-weight: 600; }
