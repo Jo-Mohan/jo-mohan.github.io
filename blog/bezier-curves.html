@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bézier Curves: Splines and Their Use Cases</title>
-  <link rel="stylesheet" href="/assets/styles.css" />
+  <link rel="stylesheet" href="/assets/styles.css?v=3" />
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/favicon.png" />
   <script>
@@ -108,12 +109,12 @@
         </p>
         <p>Try dragging the control points below and moving the slider to see it in action.</p>
         <figure style="margin: 1.25rem 0;">
-          <canvas id="bezier-demo" style="display:block; width:100%; aspect-ratio:16/9; background:#F4F7FA; border-radius:8px; touch-action:none; cursor:grab;" aria-label="Interactive cubic Bézier curve with draggable control points"></canvas>
+          <canvas id="bezier-demo" style="display:block; width:100%; aspect-ratio:16/9; background:var(--color-tint); border-radius:8px; touch-action:none; cursor:grab;" aria-label="Interactive cubic Bézier curve with draggable control points"></canvas>
           <label style="display:flex; align-items:center; gap:0.75rem; margin-top:0.75rem; font-size:0.9rem; color:var(--color-muted);">
             t <input id="bezier-t" type="range" min="0" max="1" step="0.01" value="0.5" style="flex:1;" />
             <output id="bezier-t-value">0.50</output>
           </label>
-          <figcaption class="meta">Grey: the control polygon. Blue: the de Casteljau construction at \(t\). Navy: the curve.</figcaption>
+          <figcaption class="meta">Grey: the control polygon. Blue: the de Casteljau construction at \(t\). The thick line: the curve.</figcaption>
         </figure>
       </section>
 
@@ -176,7 +177,7 @@
 
   <footer class="site-footer"></footer>
 
-  <script src="/assets/scripts.js"></script>
+  <script src="/assets/scripts.js?v=3"></script>
   <script>
     // Cubic Bézier with draggable control points and a de Casteljau construction at t.
     const canvas = document.getElementById('bezier-demo'), slider = document.getElementById('bezier-t'), out = document.getElementById('bezier-t-value');
@@ -200,13 +201,14 @@
       const t = +slider.value;
       out.textContent = t.toFixed(2);
       ctx.clearRect(0, 0, w, h);
-      line(pts, '#B9CDDD', 1.5);
+      const c = { line: themeColor('--color-line-strong'), ink: themeColor('--color-primary'), accent: themeColor('--color-accent'), muted: themeColor('--color-muted') };
+      line(pts, c.line, 1.5);
       const curve = Array.from({ length: 101 }, (_, i) => levels(pts, i / 100).pop()[0]);
-      line(curve, '#102A43', 3);
+      line(curve, c.ink, 3);
       const lv = levels(pts, t);
-      lv.slice(1, -1).forEach((ps) => { line(ps, '#1665A3', 1.5); ps.forEach((p) => dot(p, '#1665A3', 4)); });
-      pts.forEach((p) => dot(p, '#4A6C7A', 7));
-      dot(lv[lv.length - 1][0], '#102A43', 7);
+      lv.slice(1, -1).forEach((ps) => { line(ps, c.accent, 1.5); ps.forEach((p) => dot(p, c.accent, 4)); });
+      pts.forEach((p) => dot(p, c.muted, 7));
+      dot(lv[lv.length - 1][0], c.ink, 7);
     };
     const at = (e) => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
     canvas.addEventListener('pointerdown', (e) => {
@@ -223,6 +225,7 @@
     canvas.addEventListener('pointerup', () => { drag = -1; canvas.style.cursor = 'grab'; });
     slider.addEventListener('input', draw);
     addEventListener('resize', () => { size(); draw(); });
+    document.addEventListener('themechange', draw);
     size(); draw();
   </script>
 </body>

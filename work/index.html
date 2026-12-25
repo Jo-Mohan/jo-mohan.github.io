@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Work</title>
-  <link rel="stylesheet" href="/assets/styles.css" />
+  <link rel="stylesheet" href="/assets/styles.css?v=3" />
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/favicon.png" />
 </head>
@@ -86,7 +87,7 @@
   </main>
   <footer class="site-footer"></footer>
 
-  <script src="/assets/scripts.js"></script>
+  <script src="/assets/scripts.js?v=3"></script>
   <script>
     // Timeline: one column per month from the first date to a year past today.
     {
@@ -159,7 +160,10 @@
       };
       size();
       addEventListener('resize', () => { size(); draw(); });
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { pick = frame(0); draw(); }
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        pick = frame(0); draw();
+        document.addEventListener('themechange', () => { pick = frame(0); draw(); });
+      }
       else requestAnimationFrame(loop);
     };
 
@@ -174,7 +178,14 @@
       return l(l(d(0, 0), d(1, 0), u), l(d(0, 1), d(1, 1), u), v);
     };
     // Cells are 1.5x taller than wide, so y is scaled by 1.5 to keep the terrain round.
-    const land = [['~', '#9DC3E6'], ['~', '#5E95C8'], ['.', '#8FA9BC'], [':', '#6F8DA3'], ['+', '#3E5F78'], ['*', '#24435C'], ['#', '#102A43'], ['@', '#0B1B2B']];
+    // Colors come from the theme (--perlin-ink and the site colors), so the tiles follow light and dark mode.
+    let land, c;
+    const readInk = () => {
+      land = [...'~~.:+*#@'].map((ch, i) => [ch, themeList('--perlin-ink')[i]]);
+      c = { muted: themeColor('--color-muted'), soft: themeColor('--color-ink-soft'), accent: themeColor('--color-accent'), primary: themeColor('--color-primary') };
+    };
+    readInk();
+    document.addEventListener('themechange', readInk);
     ascii(document.getElementById('perlin-art'), 56, 21, 12, (t) => {
       const dx = t * 0.0012;
       return (x, y) => {
@@ -203,13 +214,13 @@
     for (let i = 0; i < 20; i++) step();
     ascii(document.getElementById('prosperity-art'), 40, 14, 4, () => {
       step();
-      const lines = [['Simulated book          Trades', '#4A6C7A']];
-      for (let i = levels - 1; i >= 0; i--) lines.push([px(best + 1 + i) + ' ' + bar(asks[i]), '#7D9BB2']);
-      lines.push(['-- spread 0.05 --', '#1665A3']);
-      for (let i = 0; i < levels; i++) lines.push([px(best - i) + ' ' + bar(bids[i]), '#102A43']);
+      const lines = [['Simulated book          Trades', c.muted]];
+      for (let i = levels - 1; i >= 0; i--) lines.push([px(best + 1 + i) + ' ' + bar(asks[i]), c.soft]);
+      lines.push(['-- spread 0.05 --', c.accent]);
+      for (let i = 0; i < levels; i++) lines.push([px(best - i) + ' ' + bar(bids[i]), c.primary]);
       return (x, y) => {
         const trade = y >= 1 && tape[y - 1];
-        if (x >= 24 && y >= 1) return trade && [trade[0][x - 24], trade[1] ? '#102A43' : '#7D9BB2'];
+        if (x >= 24 && y >= 1) return trade && [trade[0][x - 24], trade[1] ? c.primary : c.soft];
         return [lines[y][0][x], lines[y][1]];
       };
     });

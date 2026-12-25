@@ -23,10 +23,17 @@ const LAND = [
 ];
 
 const RAD = Math.PI / 180;
-const LAND_CHARS = '=+*#%@';
-const LAND_INK = ['#6F98BC', '#4F7FA8', '#3A6890', '#24435C', '#163049', '#0B1B2B'];
-const SEA = '#E8EFF5';
-const PIN = '#D9472B';
+// Colors come from the --globe-* variables in styles.css, so the globe follows light and dark mode.
+const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+let ink = {};
+const readInk = () => {
+  ink = {
+    sea: cssVar('--globe-sea'), ring: cssVar('--globe-ring'), pin: cssVar('--globe-pin'),
+    land: cssVar('--globe-ink').split(/\s+/), chars: cssVar('--globe-chars').replace(/"/g, ''), dots: cssVar('--globe-dots').split(/\s+/),
+  };
+};
+readInk();
+document.addEventListener('themechange', readInk);
 
 // 1° grid of land/sea, filled from the outlines above.
 function landMask() {
@@ -128,7 +135,7 @@ function makeGlobe(canvas, trips, { onPick, onEmpty, onFrame }) {
     if (g.drag && g.drag.moved) return;
     const t = g.target;
     if (!t) {
-      if (!still.matches) g.lon += 0.003;
+      if (!still.matches) g.lon += 0.0012;
       g.lat += (0.35 - g.lat) * 0.05;
       return;
     }
@@ -152,10 +159,13 @@ function makeGlobe(canvas, trips, { onPick, onEmpty, onFrame }) {
     const cx = size / 2, cy = size / 2, R = size * 0.44;
     const cp = Math.cos(g.lat), sp = Math.sin(g.lat);
 
-    ctx.fillStyle = SEA;
+    ctx.fillStyle = ink.sea;
     ctx.beginPath();
     ctx.arc(cx, cy, R + fs * 0.7, 0, Math.PI * 2);
     ctx.fill();
+    ctx.strokeStyle = ink.ring;
+    ctx.lineWidth = 1.25;
+    ctx.stroke();
     ctx.font = `600 ${fs}px ui-monospace, SFMono-Regular, Menlo, monospace`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -175,11 +185,11 @@ function makeGlobe(canvas, trips, { onPick, onEmpty, onFrame }) {
         const shade = 1 - Math.max(0, Math.min(1, (nx * -0.48 + ny * 0.5 + nz * 0.72 + 0.25) / 1.25));
         if (mask[row * 360 + col]) {
           const k = Math.min(5, Math.floor(shade * 6));
-          ctx.fillStyle = LAND_INK[k];
-          ctx.fillText(LAND_CHARS[k], px, py);
+          ctx.fillStyle = ink.land[k];
+          ctx.fillText(ink.chars[k], px, py);
         } else {
           const grid = Math.abs(lat % 30) < 0.9 || Math.abs(lon % 30) < 0.9;
-          ctx.fillStyle = grid ? '#A3BACD' : shade > 0.55 ? '#B4C8D8' : '#C7D6E2';
+          ctx.fillStyle = ink.dots[grid ? 0 : shade > 0.55 ? 1 : 2];
           ctx.fillText(grid ? ':' : '.', px, py);
         }
       }
@@ -211,9 +221,9 @@ function makeGlobe(canvas, trips, { onPick, onEmpty, onFrame }) {
       g.pins.push({ places: cl.places, key, x: px, y: py });
       const active = cl.places.includes(g.place);
       const on = active || key === g.hover;
-      ctx.fillStyle = SEA;
+      ctx.fillStyle = ink.sea;
       ctx.fillRect(px - pw * (on ? 1.6 : 0.6), py - pf * 0.6, pw * (on ? 3.2 : 1.2), pf * 1.2);
-      ctx.fillStyle = PIN;
+      ctx.fillStyle = ink.pin;
       ctx.fillText(n === 1 ? '@' : n < 10 ? String(n) : '+', px, py);
       if (!on) continue;
       ctx.globalAlpha = blink;
@@ -227,10 +237,10 @@ function makeGlobe(canvas, trips, { onPick, onEmpty, onFrame }) {
       const label = `-- ${name}`, w = ctx.measureText(label).width;
       const right = px + pw * 1.8 + w < size;
       const lx = right ? px + pw * 1.8 : px - pw * 1.8 - w;
-      ctx.fillStyle = SEA;
+      ctx.fillStyle = ink.sea;
       // The backing reaches past the far end of the name so a neighbouring pin can't run into it.
       ctx.fillRect(right ? lx - pw * 0.6 : lx - pw * 1.8, py - pf * 0.6, w + pw * (right ? 2.4 : 2.2), pf * 1.2);
-      ctx.fillStyle = PIN;
+      ctx.fillStyle = ink.pin;
       ctx.textAlign = 'left';
       ctx.fillText(right ? label : `${name} --`, lx, py);
       ctx.textAlign = 'center';
@@ -334,7 +344,7 @@ function makeGlobe(canvas, trips, { onPick, onEmpty, onFrame }) {
 
   // Up to five postcards fanned around the pin, the current one in the middle and on top.
   function fan() {
-    const cards = [...hand.querySelectorAll('.card')], n = cards.length;
+    const cards = [...hand.querySelectorAll('.pc')], n = cards.length;
     cards.forEach((card, k) => {
       let rel = (k - photo + n) % n;
       if (rel > n / 2) rel -= n;
@@ -355,7 +365,7 @@ function makeGlobe(canvas, trips, { onPick, onEmpty, onFrame }) {
     hand.setAttribute('aria-label', `Postcards from ${t.place}`);
     hand.innerHTML = `
       <div class="hand-cards">${t.photos.map((q, k) => `
-        <button type="button" class="card" data-k="${k}" aria-label="${esc(q.alt)}${many ? '. Next postcard' : ''}">
+        <button type="button" class="pc" data-k="${k}" aria-label="${esc(q.alt)}${many ? '. Next postcard' : ''}">
           <img src="/assets/travel/${t.slug}/${q.file}" alt="" ${k > 2 && k < t.photos.length - 2 ? 'loading="lazy"' : ''}>
         </button>`).join('')}
       </div>
@@ -378,7 +388,7 @@ function makeGlobe(canvas, trips, { onPick, onEmpty, onFrame }) {
     if (b.dataset.close !== undefined) { close(); canvas.focus(); }
     else if (b.dataset.step) step(Number(b.dataset.step));
     else if (b.dataset.place) open(Number(b.dataset.place), tabs);
-    else if (b.classList.contains('card')) {
+    else if (b.classList.contains('pc')) {
       const k = Number(b.dataset.k);
       if (k === photo) step(1);
       else { photo = k; fan(); }
