@@ -14,12 +14,17 @@
     <h1>Life</h1>
     <p>
       The things I do when I'm not working.
-      Below are some postcards from places I've been and a few covers I've recorded.
+      Below are some places I've been and a few covers I've recorded.
     </p>
 
-    <section id="postcards" hidden>
-      <h2>Postcards</h2>
-      <div class="postcards"></div>
+    <section aria-labelledby="travel-heading">
+      <h2 id="travel-heading">Travel</h2>
+      <p>Pictures of the places I've been. Some bad, some good, all mine.</p>
+      <div id="travel" class="travel">
+        <canvas tabindex="0" role="img" aria-label="A globe drawn in text, with a pin on each place I've been. Use the left and right arrow keys to visit them."></canvas>
+        <div class="hand" role="group" hidden></div>
+      </div>
+      <p class="travel-hint">Click a pin to open its postcards, or drag to spin the globe.</p>
     </section>
 
     <section id="covers" hidden>
@@ -30,18 +35,6 @@
   <footer class="site-footer"></footer>
 
   <script>
-    // Add a postcard: drop the photo in /assets/postcards/ and add a line at the end.
-    // They show oldest first, in the order listed.
-    // The note is optional; cards with one flip over when clicked.
-    const POSTCARDS = [
-      // { photo: 'lisbon.jpg', place: 'Lisbon, Portugal', date: 'June 2026', alt: 'What the photo shows', note: 'A short note for the back.' },
-      { photo: 'spain.jpg', place: 'Spain', date: 'March 2026', alt: 'Handwritten notes on paper tags tied up with string' },
-      { photo: 'hawaii-koko-trail.jpg', place: 'Hawaii', date: 'April 2026', alt: 'Railway-tie steps climbing straight up a green ridge on the Koko Head trail' },
-      { photo: 'chicago-skyline.jpg', place: 'Chicago', date: 'July 2026', alt: 'The Chicago skyline in low clouds, seen from the lake' },
-      { photo: 'iceland-waterfall.jpg', place: 'Iceland', date: 'August 2026', alt: 'A waterfall pouring over dark basalt cliffs' },
-      { photo: 'seattle-waterfall.jpg', place: 'Seattle', date: 'October 2026', alt: 'A waterfall running through a mossy forest gorge' },
-    ];
-
     // Add a cover: the id is the part after "watch?v=" in the YouTube link.
     const COVERS = [
       // { id: 'VIDEO_ID', song: 'Song', artist: 'Artist', instrument: 'Guitar' },
@@ -60,29 +53,6 @@
       section.querySelector('div').append(...items.map(make));
       section.hidden = false;
     };
-
-    fill('postcards', POSTCARDS, (p) => {
-      const card = el(p.note ? 'button' : 'figure', 'postcard');
-      const front = el('div', 'pc-front');
-      const img = el('img');
-      Object.assign(img, { src: `/assets/postcards/${p.photo}`, alt: p.alt || p.place, loading: 'lazy' });
-      const caption = el('span');
-      caption.append(el('strong', '', p.place), el('em', '', p.date));
-      front.append(img, caption);
-      card.append(front);
-      if (p.note) {
-        const back = el('div', 'pc-back');
-        const to = el('div');
-        to.append(el('span', '', p.place), el('span', '', p.date));
-        back.append(el('p', '', p.note), to);
-        card.append(back);
-        card.setAttribute('aria-pressed', 'false');
-        card.addEventListener('click', () => {
-          card.setAttribute('aria-pressed', card.classList.toggle('flipped'));
-        });
-      }
-      return card;
-    });
 
     fill('covers', COVERS, (c) => {
       const figure = el('figure');
@@ -108,5 +78,6 @@
     });
   </script>
   <script src="/assets/scripts.js"></script>
+  <script src="/assets/travel.js"></script>
 </body>
 </html>

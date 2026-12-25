@@ -1,0 +1,667 @@
+[
+ {
+  "slug": "san-diego",
+  "place": "San Diego",
+  "date": "2021–2024",
+  "lat": 32.72,
+  "lon": -117.16,
+  "photos": [
+   {
+    "file": "1.jpg",
+    "alt": "Harbor seals resting on rocks at the water's edge"
+   },
+   {
+    "file": "2.jpg",
+    "alt": "A person sitting on a rock looking out at the ocean at sunset"
+   },
+   {
+    "file": "3.jpg",
+    "alt": "A black and white bird perched among leaves"
+   },
+   {
+    "file": "4.jpg",
+    "alt": "A crocodile resting at the water's edge"
+   },
+   {
+    "file": "5.jpg",
+    "alt": "Two people on a sandy cliff above the ocean on a cloudy day"
+   }
+  ]
+ },
+ {
+  "slug": "lake-tahoe",
+  "place": "Lake Tahoe",
+  "date": "December 2022",
+  "lat": 39.1,
+  "lon": -120.03,
+  "photos": [
+   {
+    "file": "1.jpg",
+    "alt": "Snowy pine forest seen from a ski lift, with the lake in the distance"
+   },
+   {
+    "file": "2.jpg",
+    "alt": "A wide view over snowy mountains and the lake"
+   }
+  ]
+ },
+ {
+  "slug": "san-luis-obispo-and-pismo-beach",
+  "place": "San Luis Obispo & Pismo Beach",
+  "date": "2023–2026",
+  "lat": 35.2,
+  "lon": -120.65,
+  "photos": [
+   {
+    "file": "1.jpg",
+    "alt": "A person riding an ATV across sand dunes"
+   },
+   {
+    "file": "2.jpg",
+    "alt": "A rocky coastline below steep cliffs, with stairs down to the water"
+   },
+   {
+    "file": "3.jpg",
+    "alt": "The sun over a calm ocean beside rocky bluffs"
+   },
+   {
+    "file": "4.jpg",
+    "alt": "Seaside cliffs and a rocky cove under a clear sky"
+   },
+   {
+    "file": "5.jpg",
+    "alt": "People standing at the mouth of a sea cave at sunset"
+   },
+   {
+    "file": "6.jpg",
+    "alt": "The sun setting over a rocky bay"
+   },
+   {
+    "file": "7.jpg",
+    "alt": "A croissant and two iced matcha drinks on a café table"
+   }
+  ]
+ },
+ {
+  "slug": "chicago",
+  "place": "Chicago",
+  "date": "2023–2026",
+  "lat": 41.88,
+  "lon": -87.63,
+  "photos": [
+   {
+    "file": "1.jpg",
+    "alt": "The Riverwalk and skyline at night"
+   },
+   {
+    "file": "2.jpg",
+    "alt": "The skyline in low clouds, seen from the lake"
+   },
+   {
+    "file": "3.jpg",
+    "alt": "The Chicago River between skyscrapers, with a water taxi"
+   },
+   {
+    "file": "4.jpg",
+    "alt": "A crowded lakefront beach with the skyline behind it"
+   },
+   {
+    "file": "5.jpg",
+    "alt": "A plate of nigiri on a dark slate"
+   },
+   {
+    "file": "6.jpg",
+    "alt": "A tree-lined sidewalk beside brick apartment buildings after rain"
+   }
+  ]
+ },
+ {
+  "slug": "new-jersey",
+  "place": "New Jersey",
+  "date": "March 2024",
+  "lat": 40.06,
+  "lon": -74.41,
+  "photos": [
+   {
+    "file": "1.jpg",
+    "alt": "A stone archway leading into a quiet courtyard"
+   },
+   {
+    "file": "2.jpg",
+    "alt": "An ornate carved ceiling around a skylight"
+   },
+   {
+    "file": "3.jpg",
+    "alt": "A long stone walkway leading to a temple, with the sun overhead"
+   },
+   {
+    "file": "4.jpg",
+    "alt": "The white marble towers of a carved temple"
+   }
+  ]
+ },
+ {
+  "slug": "new-york-city",
+  "place": "New York City",
+  "date": "2024–2026",
+  "lat": 40.71,
+  "lon": -74.01,
+  "photos": [
+   {
+    "file": "1.jpg",
+    "alt": "The Lower Manhattan skyline from the Brooklyn Bridge"
+   },
+   {
+    "file": "2.jpg",
+    "alt": "Midtown towers rising above Central Park"
+   },
+   {
+    "file": "3.jpg",
+    "alt": "Times Square at night, crowded and lit by billboards"
+   },
+   {
+    "file": "4.jpg",
+    "alt": "A Chinatown street lined with fire escapes and shop signs"
+   },
+   {
+    "file": "5.jpg",
+    "alt": "Lobster rolls in a metal tray"
+   }
+  ]
+ },
+ {
+  "slug": "ensenada",
+  "place": "Ensenada",
+  "date": "August 2024",
+  "lat": 31.87,
+  "lon": -116.6,
+  "photos": [
+   {
+    "file": "1.jpg",
+    "alt": "Rocky cliffs above a deep blue ocean"
+   },
+   {
+    "file": "2.jpg",
+    "alt": "People lined up at a brick doorway set into an ivy-covered wall"
+   },
+   {
+    "file": "3.jpg",
+    "alt": "Two tacos topped with crema and cilantro"
+   }
+  ]
+ },
+ {
+  "slug": "monterey",
+  "place": "Monterey",
+  "date": "2025–2026",
+  "lat": 36.6,
+  "lon": -121.89,
+  "photos": [
+   {
+    "file": "1.jpg",
+    "alt": "Sea lions swimming in clear turquoise water"
+   },
+   {
+    "file": "2.jpg",
+    "alt": "Waves breaking on a rocky shoreline"
+   },
+   {
+    "file": "3.jpg",
+    "alt": "A small beach in a cove, seen through cypress branches"
+   },
+   {
+    "file": "4.jpg",
+    "alt": "A turquoise cove surrounded by rocky cliffs"
+   },
+   {
+    "file": "5.jpg",
+    "alt": "Waves crashing into a rocky point framed by cypress trees"
+   },
+   {
+    "file": "6.jpg",
+    "alt": "Orange jellyfish against a deep blue background"
+   },
+   {
+    "file": "7.jpg",
+    "alt": "People silhouetted in front of a huge aquarium tank"
+   }
+  ]
+ },
+ {
+  "slug": "washington-dc",
+  "place": "Washington DC",
+  "date": "August 2025",
+  "lat": 38.91,
+  "lon": -77.04,
+  "photos": [
+   {
+    "file": "1.jpg",
+    "alt": "Kayaking on the Potomac behind another kayaker"
+   },
+   {
+    "file": "2.jpg",
+    "alt": "The National Archives building"
+   },
+   {
+    "file": "3.jpg",
+    "alt": "The Lincoln Memorial statue"
+   },
+   {
+    "file": "4.jpg",
+    "alt": "A plated dish with a bright green sauce"
+   },
+   {
+    "file": "5.jpg",
+    "alt": "A gilded, painted ceiling in the Library of Congress"
+   }
+  ]
+ },
+ {
+  "slug": "san-francisco-bay-area",
+  "place": "San Francisco Bay Area",
+  "date": "2026",
+  "lat": 37.77,
+  "lon": -122.42,
+  "photos": [
+   {
+    "file": "1.jpg",
+    "alt": "Coit Tower and the city lights at night"
+   },
+   {
+    "file": "2.jpg",
+    "alt": "The sun setting over the ocean beyond dark rocks"
+   },
+   {
+    "file": "3.jpg",
+    "alt": "A sailboat passing Alcatraz in the bay"
+   },
+   {
+    "file": "4.jpg",
+    "alt": "The Dragon Gate at the entrance to Chinatown"
+   },
+   {
+    "file": "5.jpg",
+    "alt": "A person walking a boardwalk through tall redwoods"
+   },
+   {
+    "file": "6.jpg",
+    "alt": "The Golden Gate Bridge from the Marin hills"
+   },
+   {
+    "file": "7.jpg",
+    "alt": "A small waterfall over rocks in a garden"
+   },
+   {
+    "file": "8.jpg",
+    "alt": "Looking up into an ornate carved dome"
+   },
+   {
+    "file": "9.jpg",
+    "alt": "The Palace of Fine Arts lit up at night and reflected in the lagoon"
+   },
+   {
+    "file": "10.jpg",
+    "alt": "Two pizzas on a restaurant table"
+   }
+  ]
+ },
+ {
+  "slug": "pinnacles-national-park",
+  "place": "Pinnacles National Park",
+  "date": "February 2026",
+  "lat": 36.49,
+  "lon": -121.18,
+  "photos": [
+   {
+    "file": "1.jpg",
+    "alt": "Jagged rock spires rising above green hills"
+   },
+   {
+    "file": "2.jpg",
+    "alt": "A hiker climbing steep rock steps with a handrail"
+   },
+   {
+    "file": "3.jpg",
+    "alt": "A small reservoir among rocky hills"
+   },
+   {
+    "file": "4.jpg",
+    "alt": "Huge boulders wedged in a narrow canyon"
+   },
+   {
+    "file": "5.jpg",
+    "alt": "Two hikers walking through a rock tunnel"
+   }
+  ]
+ },
+ {
+  "slug": "barcelona",
+  "place": "Barcelona",
+  "date": "March 2026",
+  "lat": 41.39,
+  "lon": 2.17,
+  "photos": [
+   {
+    "file": "1.jpg",
+    "alt": "People walking down a wide tree-lined street"
+   },
+   {
+    "file": "2.jpg",
+    "alt": "A pan of paella on a restaurant table"
+   },
+   {
+    "file": "3.jpg",
+    "alt": "The Sagrada Família lit up at night"
+   }
+  ]
+ },
+ {
+  "slug": "tarragona",
+  "place": "Tarragona",
+  "date": "March 2026",
+  "lat": 41.12,
+  "lon": 1.25,
+  "photos": [
+   {
+    "file": "1.jpg",
+    "alt": "A narrow pedestrian street between old buildings"
+   },
+   {
+    "file": "2.jpg",
+    "alt": "Toast and a plate of eggs, ham and greens on a café table"
+   },
+   {
+    "file": "3.jpg",
+    "alt": "A person leaning on a railing above a beach and the Mediterranean"
+   },
+   {
+    "file": "4.jpg",
+    "alt": "The waterfront with palm trees and the harbor"
+   },
+   {
+    "file": "5.jpg",
+    "alt": "A curved sandy beach below the city"
+   },
+   {
+    "file": "6.jpg",
+    "alt": "Two people reflected in a round street mirror covered in stickers"
+   },
+   {
+    "file": "7.jpg",
+    "alt": "A long street of old apartment buildings"
+   }
+  ]
+ },
+ {
+  "slug": "madrid",
+  "place": "Madrid",
+  "date": "March 2026",
+  "lat": 40.42,
+  "lon": -3.7,
+  "photos": [
+   {
+    "file": "1.jpg",
+    "alt": "The dome of Almudena Cathedral against a blue sky"
+   },
+   {
+    "file": "2.jpg",
+    "alt": "A narrow street between tall old buildings"
+   },
+   {
+    "file": "3.jpg",
+    "alt": "Handwritten notes on paper tags tied up with string"
+   },
+   {
+    "file": "4.jpg",
+    "alt": "Ornate buildings on Gran Vía with a winged statue on top"
+   },
+   {
+    "file": "5.jpg",
+    "alt": "A stone monument with carved figures behind olive branches"
+   },
+   {
+    "file": "6.jpg",
+    "alt": "Tapas and a slice of cake at a market counter"
+   }
+  ]
+ },
+ {
+  "slug": "los-angeles",
+  "place": "Los Angeles",
+  "date": "April 2026",
+  "lat": 34.05,
+  "lon": -118.24,
+  "photos": [
+   {
+    "file": "1.jpg",
+    "alt": "A grassy park lined with tall trees"
+   },
+   {
+    "file": "2.jpg",
+    "alt": "A long dining hall with an arched wooden ceiling and chandeliers"
+   },
+   {
+    "file": "3.jpg",
+    "alt": "A spotlight shining onto a giant moon on a concert stage"
+   },
+   {
+    "file": "4.jpg",
+    "alt": "A pastry held up over a busy outdoor market"
+   }
+  ]
+ },
+ {
+  "slug": "hawaii",
+  "place": "Hawaii",
+  "date": "April 2026",
+  "lat": 21.31,
+  "lon": -157.86,
+  "photos": [
+   {
+    "file": "1.jpg",
+    "alt": "Wooden steps climbing straight up a green ridge"
+   },
+   {
+    "file": "2.jpg",
+    "alt": "A coastal trail above bright blue ocean, with hikers in front"
+   },
+   {
+    "file": "3.jpg",
+    "alt": "A small waterfall dropping into a pool in the jungle"
+   },
+   {
+    "file": "4.jpg",
+    "alt": "A rocky stream running through dense forest"
+   },
+   {
+    "file": "5.jpg",
+    "alt": "The sun setting over the ocean beyond a rocky beach"
+   },
+   {
+    "file": "6.jpg",
+    "alt": "A curved bay and sandy beach seen from a green hillside"
+   },
+   {
+    "file": "7.jpg",
+    "alt": "An orange sunset over the ocean with a pier in the distance"
+   }
+  ]
+ },
+ {
+  "slug": "iceland",
+  "place": "Iceland",
+  "date": "August 2026",
+  "lat": 64.96,
+  "lon": -19.02,
+  "photos": [
+   {
+    "file": "1.jpg",
+    "alt": "A waterfall pouring over dark basalt cliffs"
+   },
+   {
+    "file": "2.jpg",
+    "alt": "A wide waterfall with a rainbow in its spray"
+   },
+   {
+    "file": "3.jpg",
+    "alt": "A crater lake surrounded by red volcanic slopes"
+   },
+   {
+    "file": "4.jpg",
+    "alt": "A white bell tent on a lawn below a rocky outcrop"
+   },
+   {
+    "file": "5.jpg",
+    "alt": "A person with a backpack looking out over a green valley from a cliff edge"
+   },
+   {
+    "file": "6.jpg",
+    "alt": "A narrow mossy canyon with a river at the bottom"
+   },
+   {
+    "file": "7.jpg",
+    "alt": "Icebergs floating in a glacier lagoon"
+   },
+   {
+    "file": "8.jpg",
+    "alt": "A small turf-roofed church on a grassy hill"
+   }
+  ]
+ },
+ {
+  "slug": "seattle",
+  "place": "Seattle",
+  "date": "October 2026",
+  "lat": 47.61,
+  "lon": -122.33,
+  "photos": [
+   {
+    "file": "1.jpg",
+    "alt": "A rice bowl with salmon and side dishes on a tray"
+   },
+   {
+    "file": "2.jpg",
+    "alt": "The angular glass Central Library"
+   },
+   {
+    "file": "3.jpg",
+    "alt": "The glass domes of the Amazon Spheres among office towers"
+   },
+   {
+    "file": "4.jpg",
+    "alt": "A fire pit on a wooden deck with pine trees beyond"
+   }
+  ]
+ },
+ {
+  "slug": "mount-rainier",
+  "place": "Mount Rainier",
+  "date": "October 2026",
+  "lat": 46.85,
+  "lon": -121.76,
+  "photos": [
+   {
+    "file": "1.jpg",
+    "alt": "A hiker on a rocky trail heading toward misty evergreens"
+   },
+   {
+    "file": "2.jpg",
+    "alt": "Clouds rolling over mountains above an alpine meadow"
+   },
+   {
+    "file": "3.jpg",
+    "alt": "A wooden footbridge over a stream in an alpine meadow"
+   },
+   {
+    "file": "4.jpg",
+    "alt": "A misty trail lined with fir trees"
+   },
+   {
+    "file": "5.jpg",
+    "alt": "A chipmunk on the gravel"
+   },
+   {
+    "file": "6.jpg",
+    "alt": "Red autumn shrubs below clouds over the mountains"
+   },
+   {
+    "file": "7.jpg",
+    "alt": "Two people on a trail with autumn hills and jagged peaks behind them"
+   }
+  ]
+ },
+ {
+  "slug": "olympic-peninsula",
+  "place": "Olympic Peninsula",
+  "date": "October 2026",
+  "lat": 47.8,
+  "lon": -123.6,
+  "photos": [
+   {
+    "file": "1.jpg",
+    "alt": "Sunset over a calm lake beside a roadside guardrail"
+   },
+   {
+    "file": "2.jpg",
+    "alt": "Fog over snow-dusted evergreens on a hillside"
+   },
+   {
+    "file": "3.jpg",
+    "alt": "Snow falling over a trail through tall evergreens"
+   },
+   {
+    "file": "4.jpg",
+    "alt": "Waves lapping a pebble beach on a mountain lake"
+   },
+   {
+    "file": "5.jpg",
+    "alt": "A lake below forested mountains under white clouds"
+   },
+   {
+    "file": "6.jpg",
+    "alt": "A waterfall running through a mossy forest gorge"
+   },
+   {
+    "file": "7.jpg",
+    "alt": "Four friends taking a selfie on a beach at sunset, with sea stacks behind them"
+   },
+   {
+    "file": "8.jpg",
+    "alt": "Orange sea stars and barnacles on a rock at low tide"
+   },
+   {
+    "file": "9.jpg",
+    "alt": "A person walking past a tall rock arch on a beach at sunset"
+   },
+   {
+    "file": "10.jpg",
+    "alt": "A forested sea stack silhouetted against the sunset"
+   }
+  ]
+ },
+ {
+  "slug": "point-reyes",
+  "place": "Point Reyes",
+  "date": "November 2026",
+  "lat": 38.07,
+  "lon": -122.88,
+  "photos": [
+   {
+    "file": "1.jpg",
+    "alt": "The sun setting over the ocean beside a steep hillside"
+   },
+   {
+    "file": "2.jpg",
+    "alt": "A bay and an old pier seen from a grassy hill"
+   },
+   {
+    "file": "3.jpg",
+    "alt": "The sun setting over the ocean between coastal cliffs"
+   },
+   {
+    "file": "4.jpg",
+    "alt": "An elephant seal lying on a sandy beach among rocks"
+   }
+  ]
+ }
+]
